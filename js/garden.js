@@ -1,12 +1,18 @@
-/* garden.js — one flower per message. ADD MORE MESSAGES by adding lines to the list. */
+/* garden.js — one flower per message. Add more messages by adding lines to the list. */
 const APPRECIATIONS=[
-  '[ADD YOUR MESSAGE HERE] (appreciation 1)',
-  '[ADD YOUR MESSAGE HERE] (appreciation 2)',
-  '[ADD YOUR MESSAGE HERE] (appreciation 3)',
-  '[ADD YOUR MESSAGE HERE] (appreciation 4)',
-  '[ADD YOUR MESSAGE HERE] (appreciation 5)',
-  '[ADD YOUR MESSAGE HERE] (appreciation 6)',
-  '[ADD YOUR MESSAGE HERE] (appreciation 7)'
+  "Thank you for being so wonderfully yourself.",
+  "You make even the quiet moments feel full.",
+  "I appreciate the way you care, even about the small things.",
+  "Your laugh is one of my favourite sounds.",
+  "Thank you for being patient with me.",
+  "You make me feel like I can do anything.",
+  "I love how thoughtful you are, even when you don't realise it.",
+  "Thank you for every single time you listened.",
+  "You bring colour into my days.",
+  "I admire your strength, even on the days you doubt it.",
+  "Being with you feels like the safest kind of happy.",
+  "Thank you for choosing me, again and again.",
+  "You are proof that gentle people are the strongest ones."
 ];
 (function(){
   const garden=$('#garden'),note=$('#garden-note');
@@ -17,10 +23,9 @@ const APPRECIATIONS=[
     flower.style.setProperty('--lift',((i*37)%5)*14+'px'); // varied heights
     flower.setAttribute('aria-label','Flower '+(i+1)+': tap to read');
     flower.onclick=()=>{
-      flower.classList.add('read');note.textContent=message;
+      flower.classList.add('read');const fr=flower.getBoundingClientRect();Effects.burst(fr.left+fr.width/2,fr.top,7,['🌸','✨','💗']);note.textContent=message;
       note.classList.remove('pop');void note.offsetWidth;note.classList.add('pop');
     };
     garden.append(flower);
   });
 })();
-

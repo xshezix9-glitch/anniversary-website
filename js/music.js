@@ -10,4 +10,3 @@
     catch(err){playing=false;setStatus('Music unavailable',false)} // missing/blocked file
   };
 })();
-

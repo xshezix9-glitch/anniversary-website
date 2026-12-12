@@ -1,14 +1,16 @@
-/* quiz.js — EDIT QUESTIONS HERE. "answer" is the position of the right option (0 = first). Examples only. */
+/* quiz.js — edit questions here. "answer" is the position of the right option (0 = first, 1 = second, 2 = third). */
 const QUIZ_QUESTIONS=[
-  {q:'Example question 1: [ADD YOUR QUESTION HERE]',options:['[Answer A]','[Answer B]','[Answer C]'],answer:0},
-  {q:'Example question 2: [ADD YOUR QUESTION HERE]',options:['[Answer A]','[Answer B]','[Answer C]'],answer:1},
-  {q:'Example question 3: [ADD YOUR QUESTION HERE]',options:['[Answer A]','[Answer B]','[Answer C]'],answer:2}
+  {q:"Who is the luckiest person in this little world?",options:["You","Me","The pigeons outside"],answer:1},
+  {q:"What is the best way to spend a free day?",options:["Alone with a very long to-do list","Anywhere, as long as it's with you","Doing laundry"],answer:1},
+  {q:"How many times a day do I smile thinking about you?",options:["A few","Loads","Too many to count"],answer:2},
+  {q:"Who gets the last bite of dessert?",options:["Me, obviously","You, always","We split it"],answer:1},
+  {q:"Where would I choose to spend the next year?",options:["Right next to you","On a quiet mountain, alone","Stuck in traffic"],answer:0}
 ];
-/* Result messages: the last one whose "min" (share of correct answers, 0 to 1) is reached is shown. */
+/* The last result whose "min" (share of correct answers, 0 to 1) is reached is shown. */
 const QUIZ_RESULTS=[
-  {min:0,message:'[ADD YOUR RESULT MESSAGE HERE] (low score)'},
-  {min:0.5,message:'[ADD YOUR RESULT MESSAGE HERE] (medium score)'},
-  {min:1,message:'[ADD YOUR RESULT MESSAGE HERE] (perfect score)'}
+  {min:0,message:"A few slipped past you, but you still have the whole year ahead to learn me. 💗"},
+  {min:0.6,message:"Very nicely done! You know me well, and I love being known by you. ✨"},
+  {min:1,message:"Perfect score! Of course it is. You are my favourite person and my favourite quiz champion. 🏆💖"}
 ];
 (function(){
   const root=$('#quiz-body');let index=0,score=0;
@@ -43,4 +45,3 @@ const QUIZ_RESULTS=[
   }
   ask();
 })();
-

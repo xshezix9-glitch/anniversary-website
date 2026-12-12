@@ -30,4 +30,3 @@ document.addEventListener('DOMContentLoaded',()=>{
   $('#open-gift').onclick=openGift;
   $('#gift').parentElement.addEventListener('click',e=>{if(e.target.closest('#gift'))openGift()});
 });
-

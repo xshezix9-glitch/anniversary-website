@@ -38,4 +38,3 @@ const Modal={
   open(node){Modal.lastFocus=document.activeElement;$('#modal-body').replaceChildren(node);$('#modal').hidden=false;$('#modal-close').focus()},
   close(){$('#modal').hidden=true;if(Modal.lastFocus)Modal.lastFocus.focus()}
 };
-

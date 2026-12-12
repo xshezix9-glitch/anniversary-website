@@ -1,5 +1,11 @@
-/* surprise.js — tap the gift to reveal the final message. EDIT THE MESSAGE BELOW. */
-const SURPRISE_MESSAGE='[ADD YOUR FINAL MESSAGE HERE]';
+/* surprise.js — tap the gift to reveal the final message. Edit the message below (line breaks are kept). */
+const SURPRISE_MESSAGE=`One year ago, a little world began.
+
+Since then you have given me laughter, comfort, and a kind of happiness I did not know I was missing.
+
+Thank you for every moment, big or small. I love you more than these pages can say, and I cannot wait for everything still to come.
+
+Happy one-year anniversary, my love.`;
 const SURPRISE_TAPS_NEEDED=3;
 (function(){
   const root=$('#surprise-body');
@@ -26,4 +32,3 @@ const SURPRISE_TAPS_NEEDED=3;
   document.addEventListener('view:surprise',sealed);
   sealed();
 })();
-

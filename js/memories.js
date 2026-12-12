@@ -1,9 +1,12 @@
-* memories.js — scrapbook + timeline. EDIT THE LIST BELOW (these are placeholders, not real memories). */
+/* memories.js — scrapbook + timeline. Edit the text freely; add photos by filling in photo:"assets/images/yourfile.jpg".
+   Dates are chapter names for now: replace them with your real dates. */
 const MEMORIES=[
-  {date:'[ADD DATE HERE]',title:'[ADD MEMORY TITLE HERE]',text:'[ADD YOUR MESSAGE HERE]',photo:''}, // photo example: 'assets/images/memory1.jpg'
-  {date:'[ADD DATE HERE]',title:'[ADD MEMORY TITLE HERE]',text:'[ADD YOUR MESSAGE HERE]',photo:''},
-  {date:'[ADD DATE HERE]',title:'[ADD MEMORY TITLE HERE]',text:'[ADD YOUR MESSAGE HERE]',photo:''},
-  {date:'[ADD DATE HERE]',title:'[ADD MEMORY TITLE HERE]',text:'[ADD YOUR MESSAGE HERE]',photo:''}
+  {date:"Chapter 1",title:"Where It All Began",text:"Every story has a first page, and ours is one I will always be glad I got to write with you.",photo:""},
+  {date:"Chapter 2",title:"Getting to Know You",text:"Slowly finding out the little things that make you, you. I could keep learning them for a lifetime.",photo:""},
+  {date:"Chapter 3",title:"Everyday Magic",text:"Ordinary days turned into favourite days the moment you were part of them.",photo:""},
+  {date:"Chapter 4",title:"Growing Closer",text:"Somewhere along the way, you became my safe place and my best kind of excitement.",photo:""},
+  {date:"Chapter 5",title:"Our Favourite Kind of Day",text:"No big plans needed. Just us, a little laughter, and time that goes by too quickly.",photo:""},
+  {date:"Chapter 6",title:"One Year Together",text:"Twelve months, and I would choose every single one of them again.",photo:""}
 ];
 (function(){
   const root=$('#memories-body');
@@ -31,8 +34,10 @@ const MEMORIES=[
     const list=el('ol','timeline');
     MEMORIES.forEach(m=>{
       const item=el('li','tl-item');
-      item.append(el('time','',esc(m.date)),el('h3','',esc(m.title)),el('p','',esc(m.text)));
-      if(m.photo)item.append(photoBox(m,'small'));
+      item.tabIndex=0;item.setAttribute('role','button');
+      item.append(el('time','',esc(m.date)),el('h3','',esc(m.title)),el('p','',esc(m.text)),photoBox(m,'small'),el('small','tap-hint','Tap to open ✨'));
+      item.onclick=()=>openMemory(m);
+      item.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openMemory(m)}};
       list.append(item);
     });
     return list;
@@ -44,4 +49,3 @@ const MEMORIES=[
   document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>render(t.dataset.mode));
   render('scrap');
 })();
-

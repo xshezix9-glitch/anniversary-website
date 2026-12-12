@@ -120,4 +120,4 @@ input[type=range]{width:100%;accent-color:var(--rose);min-height:32px}
 #floaters{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
 #floaters span{position:absolute;bottom:-40px;opacity:.5}
 .spark{position:fixed;z-index:99;pointer-events:none;font-size:1.4rem}
-
+.tl-item{cursor:pointer;transition:transform .25s}.tl-item:hover,.tl-item:active{transform:translateX(6px)}.tap-hint{display:block;margin-top:.4rem;color:var(--deep);opacity:.8}
